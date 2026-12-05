@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorio de Servicios Pereira | Técnicos Verificados</title>
+  <!-- Si nombras tu archivo syles.css, cambia el href a "syles.css" -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1>Servicios Hogar Pereira</h1>
+      <p>Técnicos verificados cerca de ti para emergencias y reparaciones</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel de Filtros y Búsqueda -->
+    <section class="filtros-panel">
+      <div class="buscador">
+        <input type="text" id="input-busqueda" placeholder="Buscar por barrio (ej. Álamos, Cuba, Centro) o nombre...">
+      </div>
+      
+      <div class="categorias-btns" id="contenedor-categorias">
+        <button class="btn-cat activo" data-categoria="todos">Todos</button>
+        <button class="btn-cat" data-categoria="plomeria">Plomería</button>
+        <button class="btn-cat" data-categoria="electricidad">Electricidad</button>
+        <button class="btn-cat" data-categoria="cerrajeria">Cerrajería</button>
+        <button class="btn-cat" data-categoria="reparaciones">Reparaciones</button>
+      </div>
+
+      <button id="btn-abrir-modal" class="btn-registro">+ Postularme como Técnico</button>
+    </section>
+
+    <!-- Grid de Tarjetas de Técnicos -->
+    <section id="grid-tecnicos" class="grid-tecnicos">
+      <!-- Se llena dinámicamente desde script.js -->
+    </section>
+  </main>
+
+  <!-- Modal de Registro de Nuevo Técnico -->
+  <div id="modal-registro" class="modal oculto">
+    <div class="modal-contenido">
+      <span id="btn-cerrar-modal" class="cerrar">&times;</span>
+      <h2>Registro de Técnico</h2>
+      <p class="subtitulo-modal">Completa tus datos para aparecer en el directorio de Pereira.</p>
+      
+      <form id="form-tecnico">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" required placeholder="Ej. Carlos Andrés Mejía">
+
+        <label for="categoria">Especialidad:</label>
+        <select id="categoria" required>
+          <option value="plomeria">Plomería</option>
+          <option value="electricidad">Electricidad</option>
+          <option value="cerrajeria">Cerrajería</option>
+          <option value="reparaciones">Reparaciones Generales</option>
+        </select>
+
+        <label for="telefono">Celular / WhatsApp (10 dígitos):</label>
+        <input type="tel" id="telefono" pattern="[0-9]{10}" maxlength="10" required placeholder="Ej. 3105551234">
+
+        <label for="barrio">Barrio o Zona de Cobertura:</label>
+        <input type="text" id="barrio" required placeholder="Ej. Dosquebradas, Circunvalar, Cuba">
+
+        <label for="descripcion">Descripción breve del servicio:</label>
+        <textarea id="descripcion" rows="3" required placeholder="Ej. Destape de cañerías, fugas y mantenimiento 24/7"></textarea>
+
+        <button type="submit" class="btn-enviar">Publicar Perfil</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Servicios Cardona — Pereira, Risaralda, Colombia</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
